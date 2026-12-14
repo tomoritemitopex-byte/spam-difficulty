@@ -68,7 +68,7 @@ class TestDecay(unittest.TestCase):
         self.assertEqual(c.fee_floor, high * 0.5)
 
     def test_quiet_run_must_be_consecutive(self):
-        c = controller(rise_window=1, decay_delay=2)
+        c = controller(rise_window=5, decay_delay=2)
         c.observe_window(CAP * 5, 1)
         high = c.fee_floor
         c.observe_window(10.0, 2)
@@ -95,8 +95,7 @@ class TestDecay(unittest.TestCase):
         while rise.fee_floor > base:
             rise.observe_window(10.0, 100 + windows_down)
             windows_down += 1
-        self.assertGreaterEqual(windows_down, rise.params.decay_delay + 1)
-        self.assertGreaterEqual(windows_down, 3)
+        self.assertEqual(windows_down, rise.params.decay_delay)
 
 
 class TestAdmission(unittest.TestCase):

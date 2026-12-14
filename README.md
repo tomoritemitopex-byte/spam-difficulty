@@ -20,9 +20,9 @@ device time**.
    demand exceeds capacity for `rise_window` consecutive windows, the floor
    multiplies by `rise_factor`. The floor only decays after `decay_delay`
    consecutive quiet windows — asymmetric on purpose: an attacker who
-   saturates pays a rising floor, then must stay completely quiet longer
-   than nothing before any relief. A quiet chain does not crash its floor
-   to zero.
+   saturates pays a rising floor, then must stay completely quiet for
+   `decay_delay` consecutive windows before any relief. A quiet chain does
+   not crash its floor to zero.
 4. **A floor.** The floor never goes below `min_floor`. Quiet chains stay
    affordable; nothing is ever free.
 5. **No single-window panic.** One bursty window changes nothing; only a
