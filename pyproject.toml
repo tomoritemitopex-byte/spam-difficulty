@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spam-difficulty"
+version = "0.1.0"
+description = "Rung 7 of the QCCD-native chain: difficulty as a price on device time, with hysteresis and a floor."
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["spam_difficulty*"]
